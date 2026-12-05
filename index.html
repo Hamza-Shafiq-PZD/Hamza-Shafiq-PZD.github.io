@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>HEX 1 Try-It</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a buyer's first minute with their keychain
+   IDEA the welcome page from the QR card, with a working HEX 1 on it
+   PICTURE the real 3D keychain whose screen runs the firmware's button rules
+   COLOUR the HEXBOTS site: near-black ground, light grey ink, cyan for what you press, green for done
+   TYPE DM Sans + Silkscreen labels (the site's own)
+   LAYOUT laptop: greeting and the four moves left, the keychain right; phone: greeting, keychain, button, moves */
+:root{color-scheme:dark;--font-dm-sans:"DM Sans";--font-silkscreen:"Silkscreen";
+--hex-bg:#0b0b10;--hex-panel:#10141b;--hex-card:#11151c;--hex-line:#242b33;--hex-line-2:#313a44;--hex-text:#f2f5f7;--hex-muted:#aab7c2;--hex-label:#93a8b5;--hex-cyan:#8fefff;--ok:#8fe3a8}
+*{box-sizing:border-box}
+html,body{background:#0b0b10}
+body{margin:0;color:var(--hex-text);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hex-cyan);outline-offset:5px}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.pixel-label{font-family:"Silkscreen",monospace;font-size:12px;line-height:1.7;color:var(--hex-label)}
+.preview-bar{padding-block:12px;font-size:13px;color:var(--hex-muted);border-bottom:1px solid var(--hex-line)}
+.loading{padding:80px 0;color:var(--hex-muted)}
+/* The welcome page behind the QR card: the same quiet HEXBOTS look as the rest of the site.
+   The live face is the one bright thing; everything else stays calm. */
+
+/* ---------- hero: the greeting, a working HEX 1 and the four moves ---------- */
+.hello-hero { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-areas: "copy stage" "coach stage"; gap: 36px 64px; align-items: start; padding-top: 48px; padding-bottom: 72px; }
+.hello-hero-copy { grid-area: copy; min-width: 0; }
+.hello-hero h1 { font-size: clamp(40px, 5.2vw, 72px); font-weight: 500; letter-spacing: -.05em; line-height: 1.04; margin: 18px 0 20px; color: #f6f8fa; text-wrap: balance; }
+.hello-hero-copy > p { max-width: 500px; color: var(--hex-muted); font-size: 18px; line-height: 1.7; margin: 0 0 28px; }
+.hello-facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; padding-top: 20px; border-top: 1px solid var(--hex-line); }
+.hello-facts dt { font-size: 13px; color: var(--hex-label); margin-bottom: 4px; }
+.hello-facts dd { margin: 0; font-size: 16px; color: #eef4f7; display: flex; align-items: center; gap: 9px; }
+.hello-facts dd i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #ffffff40; flex: none; }
+
+.hello-stage { grid-area: stage; min-width: 0; display: grid; justify-items: center; position: sticky; top: 24px; }
+.hello-model { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 680px; border-radius: 20px; background: radial-gradient(ellipse 60% 55% at 50% 45%, #18222b, transparent 72%); touch-action: none; user-select: none; -webkit-user-select: none; }
+.hello-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hello-oled { display: none; }
+.hello-model.is-flat .hello-gl { display: none; }
+.hello-model.is-flat .hello-oled { display: block; position: absolute; left: 50%; top: 50%; width: min(80%, 384px); height: auto; aspect-ratio: 2 / 1; transform: translate(-50%, -50%); image-rendering: pixelated; border: 10px solid #1b242d; border-radius: 12px; }
+.hello-status { min-height: 52px; margin: 6px 0 14px; text-align: center; font-size: 15px; line-height: 1.6; color: #d4dee5; max-width: 440px; }
+.hello-status b { color: #f2f5f7; font-weight: 600; margin-right: 4px; }
+.hello-status span { display: block; font-size: 13px; color: var(--hex-muted); }
+.hello-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 30px 0 12px; border-radius: 999px; border: 1px solid #4b6b75; background: #101b21; color: var(--hex-cyan); font-size: 16px; font-weight: 600; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .12s, background-color .12s; }
+.hello-btn i { width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #b9f7ff, var(--hex-cyan) 55%, #4fb9c9); box-shadow: 0 3px 0 #2f7d89, 0 0 18px #8fefff55; transition: transform .12s, box-shadow .12s; }
+.hello-btn.is-held { background: #12262c; transform: scale(.98); }
+.hello-btn.is-held i { transform: translateY(3px); box-shadow: 0 0 0 #2f7d89, 0 0 26px #8fefff99; }
+.hello-tip { margin: 14px 0 0; font-size: 13px; color: var(--hex-muted); text-align: center; }
+
+.hello-coach { grid-area: coach; min-width: 0; }
+.hello-coach h2 { font-size: 24px; font-weight: 500; letter-spacing: -.02em; margin: 0 0 16px; color: #f2f5f7; }
+.hello-coach ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hello-coach li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 18px; border: 1px solid var(--hex-line); border-radius: 12px; background: var(--hex-card); color: #7d8b96; transition: border-color .3s, background-color .3s; }
+.hello-coach strong { display: block; font-weight: 500; font-size: 17px; color: #c9d4db; margin: 5px 0 4px; }
+.hello-coach p { margin: 0; font-size: 14px; line-height: 1.6; }
+.hello-coach-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid #35464f; font-size: 14px; }
+.hello-coach li.is-now { border-color: #4b6b75; background: var(--hex-panel); color: var(--hex-muted); }
+.hello-coach li.is-now strong { color: #f2f5f7; }
+.hello-coach li.is-now .hello-coach-mark { border-color: var(--hex-cyan); color: var(--hex-cyan); box-shadow: 0 0 0 4px #8fefff1f; }
+.hello-coach li.is-done .hello-coach-mark { background: var(--ok); border-color: var(--ok); color: #0b2514; }
+.hello-coach li.is-done strong { color: #d7e3ea; }
+.hello-coach-end { margin: 16px 0 0; font-size: 15px; color: var(--ok); line-height: 1.6; }
+.hello-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- screens ---------- */
+.hello-group + .hello-group { margin-top: 56px; }
+.hello-group-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--hex-line); }
+.hello-group-head h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; margin: 0; color: #f2f5f7; }
+.hello-group-head p { margin: 0; font-size: 15px; color: var(--hex-muted); }
+.hello-screens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.hello-screens > li { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 22px; align-items: start; padding: 18px; border: 1px solid var(--hex-line); border-radius: 12px; background: var(--hex-card); min-width: 0; }
+.hello-screens > li[data-motion-host]:focus-visible { outline: 2px solid var(--hex-cyan); outline-offset: 3px; }
+.hello-screens .pixel-screen { border-radius: 6px; overflow: hidden; }
+.hello-screens .pixel-screen > .pixel-screen-surface { width: 100%; }
+.hello-screen-copy { min-width: 0; }
+.hello-screen-copy h4 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 8px; font-size: 18px; font-weight: 500; color: #f2f5f7; }
+.hello-screen-copy h4 .hex-status { font-size: 12px; padding: 2px 10px; }
+.hello-screen-copy > p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: var(--hex-muted); }
+.hello-how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; }
+.hello-how li { display: contents; font-size: 14px; color: #d4dee5; line-height: 1.5; }
+.hello-how b { font-weight: 600; color: var(--hex-cyan); }
+.hello-group.is-dim .hello-screens > li { background: transparent; border-style: dashed; }
+.hello-group.is-dim .pixel-screen { opacity: .55; filter: saturate(.4); transition: opacity .2s, filter .2s; }
+.hello-group.is-dim li:hover .pixel-screen, .hello-group.is-dim li:focus-visible .pixel-screen { opacity: 1; filter: none; }
+
+/* ---------- find it ---------- */
+.hello-find { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
+.hello-find h2 { margin-bottom: 18px; }
+.hello-find p { color: var(--hex-muted); font-size: 16px; line-height: 1.7; max-width: 540px; margin: 0; }
+.hello-find-panel { padding: 28px; border: 1px solid var(--hex-line-2); border-radius: 12px; background: var(--hex-panel); display: grid; gap: 16px; justify-items: start; }
+.hello-find-panel p { font-size: 14px; }
+.hello-find-panel p.is-warn { color: var(--soon); }
+
+/* ---------- the big brother ---------- */
+.hello-next { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 40px; overflow: hidden; border: 1px solid var(--hex-line); border-radius: 16px; background: radial-gradient(ellipse 60% 80% at 25% 100%, #2a101633, transparent 70%), #07070b; min-height: 340px; }
+.hello-next-art { align-self: stretch; position: relative; min-height: 260px; }
+.hello-next-art svg { position: absolute; left: 10%; bottom: -2px; width: 76%; height: auto; }
+.hello-next-shell { fill: #0d0f15; stroke: #1c222b; stroke-width: 2; }
+.hello-next-screen { fill: #030305; }
+.hello-next-eye { fill: #ff8a73; filter: drop-shadow(0 0 6px #ff6a5599); animation: hello-blink 6s infinite; transform-origin: 200px 186px; }
+@keyframes hello-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.hello-next-copy { padding: 44px 48px 44px 0; }
+.hello-next-copy h2 { margin: 16px 0 16px; }
+.hello-next-copy p { margin: 0; max-width: 470px; color: var(--hex-muted); font-size: 16px; line-height: 1.7; }
+
+/* ---------- help ---------- */
+.hello-help h2 { margin-bottom: 14px; }
+.hello-help > p { color: var(--hex-muted); font-size: 16px; line-height: 1.7; margin: 0 0 26px; max-width: 560px; }
+.hello-help > p.hello-private { margin: 26px 0 0; font-size: 14px; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) { .hello-screens { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .hello-hero { grid-template-columns: 1fr; grid-template-areas: "copy" "stage" "coach"; gap: 28px; padding-top: 28px; padding-bottom: 48px; }
+  .hello-stage { position: static; }
+  .hello-model { aspect-ratio: 1 / .92; margin-inline: -8px; width: calc(100% + 16px); }
+  .hello-hero-copy .hello-facts { display: none; }
+  .hello-status { margin: 0 0 10px; }
+  .hello-find { grid-template-columns: 1fr; gap: 36px; }
+  .hello-next { grid-template-columns: 1fr; gap: 0; }
+  .hello-next-art { min-height: 200px; order: 2; }
+  .hello-next-art svg { left: 15%; width: 70%; }
+  .hello-next-copy { padding: 32px 26px 8px; }
+}
+@media (max-width: 560px) {
+  .hello-screens > li { grid-template-columns: 116px minmax(0, 1fr); gap: 14px; padding: 14px; }
+  .hello-screen-copy h4 { font-size: 17px; }
+  .hello-screen-copy > p { font-size: 13.5px; }
+  .hello-hero-copy > p { font-size: 16px; margin-bottom: 20px; }
+  .hello-facts { gap: 12px 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .hello-next-eye { animation: none; } }
+
+</style>
+</head><body><p class="preview-bar wrap">Phone test of the HEX 1 welcome page (sample buyer: Ali, Mint). Tilt your phone to move it. On iPhone, press the button once and tap Allow.</p>
+<div id="demo"><p class="loading wrap">Loading HEX 1…</p></div>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body></html>
